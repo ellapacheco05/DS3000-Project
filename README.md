@@ -1,14 +1,21 @@
 # DS3000-Project
 
+Two questions about the Purdue UAS sighting reports (Sept 2016 to Aug 2019):
+
+1. How does the number of reported sightings change over time?
+2. How does distance from the airport relate to whether the pilot took evasive action?
+
 ## Notebooks
 
 ```text
 DS3000-Project/
 |-- notebooks/
 |   |-- 01_data_exploration.ipynb
-|   |-- 02_logistic_regression.ipynb
+|   |-- 02_linear_regression.ipynb
 |   `-- 03_random_forest.ipynb
-|-- data/                 # downloaded locally; not committed
+|-- src/
+|   `-- evaluation.py
+|-- data/                 # downloaded locally, not committed
 `-- requirements.txt
 ```
 
@@ -19,11 +26,13 @@ Jupyter kernel:
 pip install -r requirements.txt
 ```
 
-Run the notebooks in order. `01_data_exploration.ipynb` downloads the Purdue
-bundle, extracts the Excel workbook, and saves it under `data/raw/`. The two
-model notebooks load that workbook independently. Run `02_logistic_regression.ipynb`
-before `03_random_forest.ipynb` to include both models in the final comparison
-table; headline metrics are saved under `data/processed/`.
+Run `01_data_exploration.ipynb` first. It downloads the Purdue bundle,
+extracts the Excel workbook, and saves it under `data/raw/`. The model
+notebooks load that workbook on their own and can be run in any order.
 
-The logistic regression is implemented with NumPy; the random forest and
-evaluation utilities use scikit-learn.
+| Notebook | Question | Model | Library |
+| --- | --- | --- | --- |
+| 02_linear_regression | 1 (sightings over time) | Linear regression | Manual, NumPy |
+| 03_random_forest | 2 (evasive action) | Random forest | scikit-learn |
+
+The shared evaluation functions are in `src/evaluation.py`.
